@@ -145,5 +145,62 @@ namespace AutoRentManager.Tests.Services
             Assert.Equal("End date must be after the start date!", result.ErrorMessage);
             Assert.Empty(dbContext.Reservations);
         }
+        [Fact]
+        public void CreateReservation_ShouldReturnFalseWhenDatesConflict()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var customer = new Customer
+            {
+                FirstName = "Ivan",
+                LastName = "Ivanov",
+                Email = "ivan@test.com",
+                PhoneNumber = "0888123456"
+            };
+
+            var reservation = new Reservation
+            {
+                CarId = car.Id,
+                Customer = customer,
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(5),
+                TotalPrice = 500,
+                Status = AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Confirmed
+
+            };
+            dbContext.Reservations.Add(reservation);
+            dbContext.SaveChanges();
+
+            var reservationServicess = new ReservationService(dbContext);
+
+            var result = reservationServicess.CreateReservation(
+                car.Id,
+                "Petar",
+                "Petrov",
+                "petar@gmail.com",
+                "0893245678",
+                DateTime.Today.AddDays(2),
+                DateTime.Today.AddDays(7));
+
+            Assert.False(result.Success);
+            Assert.Equal("The selected dates conflict with an existing reservation.", result.ErrorMessage);
+            Assert.Single(dbContext.Reservations);
+        }
     }
 }
