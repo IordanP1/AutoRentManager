@@ -202,5 +202,50 @@ namespace AutoRentManager.Tests.Services
             Assert.Equal("The selected dates conflict with an existing reservation.", result.ErrorMessage);
             Assert.Single(dbContext.Reservations);
         }
+        [Fact]
+        public void CreateReservation_ShouldCreateReservationSuccessfully()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var reservationService = new ReservationService(dbContext);
+            var startDate = DateTime.Today;
+            var endDate = DateTime.Today.AddDays(5);
+
+            var result = reservationService.CreateReservation(
+                 car.Id,
+                "Petar",
+                "Petrov",
+                "petar@gmail.com",
+                "0893245678",
+                startDate,
+                endDate);
+
+            var reservation = dbContext.Reservations.FirstOrDefault();
+
+            Assert.True(result.Success);
+            Assert.Null(result.ErrorMessage);
+            Assert.NotNull(reservation);
+            Assert.Equal(100, car.PricePerDay);
+            Assert.Equal(500, reservation.TotalPrice);
+            Assert.Equal(car.Id, reservation.CarId);
+            Assert.Equal(AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Pending, reservation.Status);
+
+        }
     }
 }
