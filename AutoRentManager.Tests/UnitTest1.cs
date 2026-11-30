@@ -196,5 +196,19 @@ namespace AutoRentManager.Tests
             Assert.Equal(130, result.PricePerDay);
 
         }
+        [Fact]
+        public void GetAll_ShouldReturnEmptyListWhenNoCarExist()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+            var carService = new CarService(dbContext);
+            var result = carService.GetAll();
+
+            Assert.NotNull(result);
+            Assert.Empty(result);
+        }
     }
 }
