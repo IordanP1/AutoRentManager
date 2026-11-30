@@ -159,5 +159,42 @@ namespace AutoRentManager.Tests
             Assert.False(result);
             Assert.Empty(dbContext.Cars);
         }
+        [Fact]
+        public void Update_ShouldUpdateCar()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "320d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var carService = new CarService(dbContext);
+
+            car.Brand = "VW";
+            car.Model = "Passat";
+            car.PricePerDay = 130;
+
+            carService.Update(car);
+
+            var result = dbContext.Cars.Find(car.Id);
+
+            Assert.NotNull(result);
+            Assert.Equal("VW", result.Brand);
+            Assert.Equal("Passat", result.Model);
+            Assert.Equal(130, result.PricePerDay);
+
+        }
     }
 }
