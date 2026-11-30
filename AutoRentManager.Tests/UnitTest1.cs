@@ -85,5 +85,38 @@ namespace AutoRentManager.Tests
             var result = carService.GetAll();
             Assert.Equal(2, result.Count);
         }
+
+        [Fact]
+        public void Add_ShouldAddCar()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            var dbContext = new ApplicationDbContext(options);
+
+            var carService = new CarService(dbContext);
+
+            var car = new Car
+            {
+                Brand = "Mercedes",
+                Model = "C220",
+                Year = 2022,
+                RegistrationNumber = "CB0000AA",
+                PricePerDay = 50,
+                ImageUrl = "https://example.com/mercedes.jpg"
+            };
+
+            carService.Add(car);
+
+            var result = dbContext.Cars.FirstOrDefault(c => c.Id == car.Id);
+
+            Assert.NotNull(result);
+            Assert.Equal("Mercedes", result.Brand);
+            Assert.Equal("C220", result.Model);
+            Assert.Equal(2022, result.Year);
+            Assert.Equal(50, result.PricePerDay);
+            Assert.Equal("https://example.com/mercedes.jpg", result.ImageUrl);
+        }
     }
 }
