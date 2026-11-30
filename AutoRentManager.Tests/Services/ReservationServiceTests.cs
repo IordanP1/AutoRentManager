@@ -70,5 +70,42 @@ namespace AutoRentManager.Tests.Services
             Assert.Empty(dbContext.Reservations);
 
         }
+        [Fact]
+        public void CreateReservation_ShouldReturnFalseWhenPhoneNumberIsInvalid()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+            .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var reservationService = new ReservationService(dbContext);
+
+            var result = reservationService.CreateReservation(
+                car.Id,
+                "Ivan",
+                "Ivanov",
+                "ivan@test.com",
+                "12345",
+                DateTime.Now,
+                DateTime.Today.AddDays(4));
+
+            Assert.False(result.Success);
+            Assert.Equal("Phone number must contain exactly 10 digits!", result.ErrorMessage);
+            Assert.Empty(dbContext.Reservations);
+
+        }
     }
 }
