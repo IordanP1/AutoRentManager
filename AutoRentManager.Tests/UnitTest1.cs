@@ -118,5 +118,33 @@ namespace AutoRentManager.Tests
             Assert.Equal(50, result.PricePerDay);
             Assert.Equal("https://example.com/mercedes.jpg", result.ImageUrl);
         }
+        [Fact]
+        public void Delete_ShoudDeleteCar()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            var car = new Car
+            {
+                Brand = "Audi",
+                Model = "A6",
+                Year = 2021,
+                RegistrationNumber = "CB1234AB",
+                PricePerDay = 130,
+                ImageUrl = "https://example.com/audi.jpg"
+            };
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var carService = new CarService(dbContext);
+
+            var result = carService.Delete(car.Id);
+
+            Assert.True(result);
+            Assert.Null(dbContext.Cars.Find(car.Id));
+        }
     }
 }
