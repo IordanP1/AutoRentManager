@@ -146,5 +146,18 @@ namespace AutoRentManager.Tests
             Assert.True(result);
             Assert.Null(dbContext.Cars.Find(car.Id));
         }
+        [Fact]
+        public void Delete_ShouldReturnFalseWhenCarDoesNotExist()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+            using var dbContext = new ApplicationDbContext(options);
+
+            var carService = new CarService(dbContext);
+            var result = carService.Delete(999);
+            Assert.False(result);
+            Assert.Empty(dbContext.Cars);
+        }
     }
 }
