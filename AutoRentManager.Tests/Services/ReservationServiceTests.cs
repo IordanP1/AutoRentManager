@@ -32,5 +32,43 @@ namespace AutoRentManager.Tests.Services
             Assert.Empty(dbContext.Reservations);
 
         }
+        [Fact]
+        public void CreateReservation_ShouldReturnFalseWhenRequiredFieldsAreMissing()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+             .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            var reservationServices = new ReservationService(dbContext);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var result = reservationServices.CreateReservation(
+                car.Id,
+                "",
+                "Ivanov",
+                "ivan@test.com",
+                "08911111",
+                DateTime.Now,
+                DateTime.Today.AddDays(4));
+
+            Assert.False(result.Success);
+            Assert.Equal("All fields are required!", result.ErrorMessage);
+            Assert.Empty(dbContext.Reservations);
+
+        }
     }
 }
