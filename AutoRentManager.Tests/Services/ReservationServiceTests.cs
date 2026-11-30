@@ -107,5 +107,43 @@ namespace AutoRentManager.Tests.Services
             Assert.Empty(dbContext.Reservations);
 
         }
+        [Fact]
+        public void CreateReservation_ShouldReturnFalseWhenEndDateIsBeforeStartDate()
+        {
+            var option = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(option);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var reservationService = new ReservationService(dbContext);
+
+            var result = reservationService.CreateReservation(
+                car.Id,
+                "Ivan",
+                "Ivanon",
+                "test@test.com",
+                "0888123456",
+                DateTime.Today.AddDays(5),
+                DateTime.Today
+                );
+
+            Assert.False(result.Success);
+            Assert.Equal("End date must be after the start date!", result.ErrorMessage);
+            Assert.Empty(dbContext.Reservations);
+        }
     }
 }
