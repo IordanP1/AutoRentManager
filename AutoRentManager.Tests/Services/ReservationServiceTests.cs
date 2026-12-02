@@ -247,5 +247,54 @@ namespace AutoRentManager.Tests.Services
             Assert.Equal(AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Pending, reservation.Status);
 
         }
+        [Fact]
+        public void CreateReservation_ShouldReuseExistingCustomer()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+            using var dbContext = new ApplicationDbContext(options);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+
+            var customer = new Customer
+            {
+                FirstName = "Ivan",
+                LastName = "Ivanov",
+                Email = "ivan@gmail.com",
+                PhoneNumber = "0888123456",
+
+            };
+            dbContext.Cars.Add(car);
+            dbContext.Customers.Add(customer);
+            dbContext.SaveChanges();
+
+            var reservationService = new ReservationService(dbContext);
+
+            var result = reservationService.CreateReservation(
+                car.Id,
+                "Ivan",
+                "Ivanov",
+                "ivan@gmail.com",
+                "0888123456",
+                DateTime.Today,
+                DateTime.Today.AddDays(5));
+
+            Assert.True(result.Success);
+            Assert.Equal(1, dbContext.Customers.Count());
+            Assert.Equal(1, dbContext.Reservations.Count());
+
+            var reservation = dbContext.Reservations.FirstOrDefault();
+
+            Assert.Equal(customer.Id, reservation.CustomerId);
+        }
     }
 }
