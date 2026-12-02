@@ -7,7 +7,8 @@ namespace AutoRentManager.Data.Models
     {
         public int Id { get; set; }
         public int CarId { get; set; }
-        public Car Car { get; set; } = null!;
+
+        public Car? Car { get; set; }
 
         [Required]
         [StringLength(ValidationConstants.ReviewCustomerNameMaxLength,

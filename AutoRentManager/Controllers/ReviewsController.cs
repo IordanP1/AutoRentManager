@@ -26,6 +26,8 @@ namespace AutoRentManager.Controllers
             return View(reviews);
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
         public IActionResult Delete(int id)
         {
@@ -34,9 +36,11 @@ namespace AutoRentManager.Controllers
             {
                 return NotFound();
             }
+            int carId = review.CarId;
             dbContext.Reviews.Remove(review);
             dbContext.SaveChanges();
-            return RedirectToAction("Index", new { carId = review.CarId });
+
+            return RedirectToAction("Index", new {carId});
         }
 
         [HttpGet]
