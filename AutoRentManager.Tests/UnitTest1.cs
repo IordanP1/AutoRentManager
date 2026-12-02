@@ -58,7 +58,7 @@ namespace AutoRentManager.Tests
         public void GetAll_ShouldReturnAllCars()
         {
             var options = new DbContextOptionsBuilder<ApplicationDbContext>()
-                .UseInMemoryDatabase(databaseName: "TestDatabase")
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
                 .Options;
             using var dbContext = new ApplicationDbContext(options);
             var car1 = new Car
