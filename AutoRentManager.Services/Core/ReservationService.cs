@@ -112,7 +112,7 @@ namespace AutoRentManager.Services.Core
 
         public Car? GetCarById(int id)
         {
-            throw new NotImplementedException();
+            return dbContext.Cars.FirstOrDefault(c=>c.Id == id);
         }
     }
 }

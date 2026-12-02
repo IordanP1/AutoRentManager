@@ -464,5 +464,44 @@ namespace AutoRentManager.Tests.Services
             Assert.Empty(result);
             Assert.Empty(dbContext.Reservations);
         }
+
+        [Fact]
+        public void GetCarById_ShouldReturnCarWhenItExists()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+              .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+              .Options;
+            using var dbContext = new ApplicationDbContext(options);
+            var reservationService = new ReservationService(dbContext);
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+            var result = reservationService.GetCarById(car.Id);
+
+            Assert.NotNull(result);
+            Assert.Equal("BMW", result.Brand);
+            Assert.Equal("330d", result.Model);
+            Assert.Equal(car.Id, result.Id);
+        }
+
+        [Fact]
+        public void GetCarById_ShouldReturnNullWhenCarDoesNotExist()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+              .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+              .Options;
+            using var dbContext = new ApplicationDbContext(options);
+            var reservationService = new ReservationService(dbContext);
+            var result = reservationService.GetCarById(999);
+            Assert.Null(result);
+        }
     }
 }
