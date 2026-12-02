@@ -1,0 +1,48 @@
+﻿@model IEnumerable<AutoRentManager.Data.Models.Review>
+
+@{
+    ViewData["Title"] = "Car Reviews";
+}
+
+<div class="container mt-4">
+    <h2>Customer Reviews</h2>
+
+    @if (!Model.Any())
+    {
+        <p>There are no reviews for this car yet.</p>
+    }
+    else
+    {
+        @foreach (var review in Model)
+        {
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5>@review.CustomerName</h5>
+
+                    <p class="text-warning">
+                        @for (int i = 0; i < review.Rating; i++)
+                        {
+                            <span>★</span>
+                        }
+                    </p>
+
+                    <p>@review.Comment</p>
+
+                    <small class="text-muted">
+                        @review.CreatedOn.ToLocalTime().ToString("dd.MM.yyyy")
+                    </small>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <form asp-action="Delete" method="post">
+                            <input type="hidden" name="id" value="@review.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    }
+</div>
