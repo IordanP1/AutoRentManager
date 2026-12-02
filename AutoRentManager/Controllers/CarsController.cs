@@ -9,9 +9,11 @@ namespace AutoRentManager.Controllers
     public class CarsController : Controller
     {
         private readonly ICarService carService;
-        public CarsController(ICarService carService)
+        private readonly IReviewService reviewService;
+        public CarsController(ICarService carService, IReviewService reviewService)
         {
             this.carService = carService;
+            this.reviewService = reviewService;
         }
         public IActionResult Index()
         {
@@ -45,6 +47,10 @@ namespace AutoRentManager.Controllers
             {
                 return NotFound();
             }
+            var ratingSummary = reviewService.GetRatingSummary(id);
+            ViewBag.AverageRating = ratingSummary.AverageRating;
+            ViewBag.ReviewCount = ratingSummary.ReviewCount;
+
             return View(car);
         }
         [HttpGet]

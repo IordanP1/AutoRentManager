@@ -33,6 +33,40 @@
                         @Model.Brand @Model.Model
                     </h1>
 
+                    @if (ViewBag.ReviewCount > 0)
+                    {
+                        <div class="mb-3">
+                            <span class="text-warning fs-4">
+                                @{
+                                    int fullStars = (int)Math.Round((double)ViewBag.AverageRating);
+                                }
+
+                                @for (int i = 0; i < fullStars; i++)
+                                {
+                                    <span>★</span>
+                                }
+
+                                @for (int i = fullStars; i < 5; i++)
+                                {
+                                    <span class="text-secondary">☆</span>
+                                }
+                            </span>
+
+                            <strong class="ms-2">
+                                @(((double)ViewBag.AverageRating).ToString("F1")) / 5
+                            </strong>
+
+                            <div class="text-muted small">
+                                Based on @ViewBag.ReviewCount customer reviews
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-muted mb-3">No reviews yet.</p>
+                    }
+
+
                     <div class="mb-4">
                         <span class="text-muted">Price per day</span>
                         <h2 class="fw-bold text-primary">
