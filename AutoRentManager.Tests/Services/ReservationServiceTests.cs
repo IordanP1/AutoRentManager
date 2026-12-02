@@ -296,5 +296,43 @@ namespace AutoRentManager.Tests.Services
 
             Assert.Equal(customer.Id, reservation.CustomerId);
         }
+        [Fact]
+        public void Confirm_ShouldReturnTrueWhenReservationExists()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+              .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+              .Options;
+            using var dbContext = new ApplicationDbContext(options);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+            dbContext.Cars.Add(car);
+            dbContext.SaveChanges();
+
+            var reservation = new Reservation
+            {
+                CarId = car.Id,
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(5),
+                TotalPrice = 500,
+                Status = AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Pending
+            };
+            dbContext.Reservations.Add(reservation);
+            dbContext.SaveChanges();
+
+            var reservationService = new ReservationService(dbContext);
+
+            var result = reservationService.Confirm(reservation.Id);
+            Assert.True(result);
+            Assert.Equal(AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Confirmed,
+                dbContext.Reservations.Find(reservation.Id).Status);
+        }
     }
 }
