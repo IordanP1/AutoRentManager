@@ -1,0 +1,16 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome to the AutoRentManager administration panel.</p>
+
+    <div class="mt-4">
+        <a asp-controller="Cars" asp-action="Index"
+           class="btn btn-primary">Manage Cars</a>
+
+        <a asp-controller="Reservations" asp-action="Index"
+           class="btn btn-secondary">Manage Reservations</a>
+    </div>
+</div>
