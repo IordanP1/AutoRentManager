@@ -35,5 +35,13 @@
         public const string TotalPriceMinValue = "0.01";
         public const string TotalPriceMaxValue = "100000";
 
+        //Review
+
+        public const int ReviewCustomerNameMinLength = 2;
+        public const int ReviewCustomerNameMaxLength = 50;
+
+        public const int ReviewCommentMinLength = 5;
+        public const int ReviewCommentMaxLength = 500;
+
     }
 }
