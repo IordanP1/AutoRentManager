@@ -402,5 +402,54 @@ namespace AutoRentManager.Tests.Services
             Assert.False(result);
             Assert.Empty(dbContext.Reservations);
         }
+
+        [Fact]
+        public void GetAll_ShouldReturnAllReservations()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+              .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+              .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            var car = new Car
+            {
+                Brand = "BMW",
+                Model = "330d",
+                Year = 2020,
+                RegistrationNumber = "CA1234AB",
+                PricePerDay = 100,
+                ImageUrl = "https://example.com/bmw.jpg"
+            };
+            var customer = new Customer
+            {
+                FirstName = "Ivan",
+                LastName = "Ivanov",
+                Email = "ivan.ivanov@example.com",
+                PhoneNumber = "0888123456"
+            };
+
+            dbContext.Cars.Add(car);
+            dbContext.Customers.Add(customer);
+            dbContext.SaveChanges();
+
+            dbContext.Reservations.Add(new Reservation
+            {
+                CarId = car.Id,
+                CustomerId = customer.Id,
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(5),
+                TotalPrice = 500,
+                Status = AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Pending
+            });
+            dbContext.SaveChanges();
+
+            var reservationService = new ReservationService(dbContext);
+            var result = reservationService.GetAll();
+
+            Assert.Single(result);
+            Assert.NotNull(result[0].Car);
+            Assert.NotNull(result[0].Customer);
+        }
     }
 }
