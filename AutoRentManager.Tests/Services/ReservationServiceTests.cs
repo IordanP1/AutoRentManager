@@ -334,5 +334,17 @@ namespace AutoRentManager.Tests.Services
             Assert.Equal(AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Confirmed,
                 dbContext.Reservations.Find(reservation.Id).Status);
         }
+
+        [Fact]
+        public void Confirm_ShouldReturnFalseWhenReservationDoesNotExist()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+              .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+              .Options;
+            using var dbContext = new ApplicationDbContext(options);
+            var reservationService = new ReservationService(dbContext);
+            var result = reservationService.Confirm(999);
+            Assert.False(result);
+        }
     }
 }
