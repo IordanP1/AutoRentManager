@@ -451,5 +451,18 @@ namespace AutoRentManager.Tests.Services
             Assert.NotNull(result[0].Car);
             Assert.NotNull(result[0].Customer);
         }
+
+        [Fact]
+        public void GetAll_ShouldReturnEmptyListWhenNoReservationsExist()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+              .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+              .Options;
+            using var dbContext = new ApplicationDbContext(options);
+            var reservationService = new ReservationService(dbContext);
+            var result = reservationService.GetAll();
+            Assert.Empty(result);
+            Assert.Empty(dbContext.Reservations);
+        }
     }
 }
