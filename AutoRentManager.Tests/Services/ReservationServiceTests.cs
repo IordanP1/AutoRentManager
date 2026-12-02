@@ -501,6 +501,7 @@ namespace AutoRentManager.Tests.Services
             using var dbContext = new ApplicationDbContext(options);
             var reservationService = new ReservationService(dbContext);
             var result = reservationService.GetCarById(999);
+
             Assert.Null(result);
         }
     }
