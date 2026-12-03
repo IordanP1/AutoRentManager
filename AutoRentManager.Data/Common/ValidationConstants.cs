@@ -43,5 +43,16 @@
         public const int ReviewCommentMinLength = 5;
         public const int ReviewCommentMaxLength = 500;
 
+        //Payment
+        public const int PaymentMethodMinLength = 2;
+        public const int PaymentMethodMaxLength = 50;
+
+        public const string PaymentAmountMinValue = "0.01";
+        public const string PaymentAmountMaxValue = "100000";
+        public const int PaymentStatusMinLength = 2;
+        public const int PaymentStatusMaxLength = 50;
+
+
+
     }
 }
