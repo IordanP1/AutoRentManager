@@ -2,6 +2,7 @@
 using AutoRentManager.Data.Models;
 using AutoRentManager.Services.Core;
 using Microsoft.EntityFrameworkCore;
+using AutoRentManager.Data.Enums;
 
 namespace AutoRentManager.Tests.Services
 {
@@ -106,14 +107,14 @@ namespace AutoRentManager.Tests.Services
                     ReservationId = 1,
                     Amount = 500,
                     PaymentMethod = "Credit Card",
-                    Status = "Completed",
+                    Status = PaymentStatus.Completed,
                 },
                 new Payment
                 {
                     ReservationId = 2,
                     Amount = 300,
                     PaymentMethod = "PayPal",
-                    Status = "Completed",
+                    Status = PaymentStatus.Completed,
                 }
             );
             context.SaveChanges();

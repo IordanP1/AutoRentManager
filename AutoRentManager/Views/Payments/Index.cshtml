@@ -1,0 +1,77 @@
+﻿@model IEnumerable<AutoRentManager.Data.Models.Payment>
+
+@{
+    ViewData["Title"] = "Payments";
+}
+
+<div class="container mt-4">
+    <h2>Payments</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <p>No payments found for this reservation.</p>
+    }
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                    <th>Payment Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var payment in Model)
+                {
+                    <tr>
+                        <td>@payment.Amount.ToString("F2")</td>
+                        <td>@payment.PaymentMethod</td>
+                        <td>@payment.Status</td>
+                        <td>@payment.PaymentDate.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+    <h4 class="mt-4">Create Payment</h4>
+
+    <form asp-action="Create" method="post">
+        <input type="hidden" name="reservationId" value="@ViewBag.ReservationId" />
+
+        <div class="mb-3">
+            <label class="form-label">Amount</label>
+            <input type="number" name="amount" step="0.01"
+                   min="0.01" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Payment Method</label>
+            <select name="method" class="form-select" required>
+                <option value="">Select method</option>
+                <option value="Card">Card</option>
+                <option value="Cash">Cash</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Create Payment
+        </button>
+    </form>
+</div>

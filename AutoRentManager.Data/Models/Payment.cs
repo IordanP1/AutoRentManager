@@ -1,5 +1,6 @@
 ﻿using AutoRentManager.Data.Common;
 using System.ComponentModel.DataAnnotations;
+using AutoRentManager.Data.Enums;
 
 namespace AutoRentManager.Data.Models
 {
@@ -22,6 +23,6 @@ namespace AutoRentManager.Data.Models
         [Required]
         [StringLength(ValidationConstants.PaymentStatusMaxLength,
             MinimumLength = ValidationConstants.PaymentStatusMinLength)]
-        public string Status { get; set; } = null!;
+        public PaymentStatus Status { get; set; } = PaymentStatus.Pending;
     }
 }

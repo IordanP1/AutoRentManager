@@ -1,5 +1,6 @@
 ﻿using AutoRentManager.Data.Data;
 using AutoRentManager.Data.Models;
+using AutoRentManager.Data.Enums;
 
 namespace AutoRentManager.Services.Core
 {
@@ -25,7 +26,7 @@ namespace AutoRentManager.Services.Core
                 Amount = amount,
                 PaymentMethod = method,
                 PaymentDate = DateTime.UtcNow,
-                Status = "Completed"
+                Status = PaymentStatus.Completed
             };
             dbContext.Payments.Add(payment);
             dbContext.SaveChanges();

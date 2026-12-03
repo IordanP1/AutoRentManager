@@ -2,9 +2,9 @@
 
 namespace AutoRentManager.Services.Interfaces
 {
-    internal interface IPaymentService
+    public interface IPaymentService
     {
-        bool CreatePayment(int reservationId, decimal amount, string method, string status);
+        bool CreatePayment(int reservationId, decimal amount, string method);
 
         List<Payment> GetPaymentsByReservationId(int reservationId);
     }
