@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace AutoRentManager.Controllers
 {
@@ -12,6 +13,8 @@ namespace AutoRentManager.Controllers
         {
             this.reservationService = reservationService;
         }
+
+        [Authorize]
         [HttpGet]
         public IActionResult Create(int carId)
         {
@@ -23,6 +26,8 @@ namespace AutoRentManager.Controllers
             ViewBag.Car = car;
             return View();
         }
+
+        [Authorize]
         [HttpPost]
         public IActionResult Create(int carId,string FirstName,string LastName,string Email,string phoneNumber,DateTime StartDate, DateTime EndDate)
         {
@@ -34,11 +39,17 @@ namespace AutoRentManager.Controllers
 
             ViewBag.Car = car;
 
+            var email = User.FindFirstValue(ClaimTypes.Email);
+            if (string.IsNullOrEmpty(email))
+            {
+                return BadRequest("User email was not found.");
+            }
+
             var result = reservationService.CreateReservation(
                 carId,
                 FirstName,
                 LastName,
-                Email,
+                email,
                 phoneNumber,
                 StartDate,
                 EndDate);
@@ -48,8 +59,7 @@ namespace AutoRentManager.Controllers
                 ViewBag.ErrorMessage = result.ErrorMessage;
                 return View();
             }
-            return RedirectToAction("Index", "Home");
-
+            return RedirectToAction("Index", "Payments", new { reservationId = result.ReservationId });
         }
 
         [Authorize(Roles = "Admin")]

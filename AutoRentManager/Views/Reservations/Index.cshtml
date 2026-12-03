@@ -128,29 +128,37 @@
                                 </td>
 
                                 <td>
-                                    @if (User.IsInRole("Admin") && reservation.Status == "Pending")
+                                    @if (User.IsInRole("Admin"))
                                     {
                                         <div class="reservation-actions">
 
-                                            <form asp-controller="Reservations"
-                                                  asp-action="Confirm"
-                                                  asp-route-id="@reservation.Id"
-                                                  method="post">
-                                                <button type="submit"
-                                                        class="reservation-btn confirm-btn">
-                                                    Confirm
-                                                </button>
-                                            </form>
+                                            @if (reservation.Status == "Pending")
+                                            {
+                                                <form asp-controller="Reservations"
+                                                      asp-action="Confirm"
+                                                      asp-route-id="@reservation.Id"
+                                                      method="post">
+                                                    <button type="submit" class="reservation-btn confirm-btn">
+                                                        Confirm
+                                                    </button>
+                                                </form>
 
-                                            <form asp-controller="Reservations"
-                                                  asp-action="Cancel"
-                                                  asp-route-id="@reservation.Id"
-                                                  method="post">
-                                                <button type="submit"
-                                                        class="reservation-btn cancel-btn">
-                                                    Cancel
-                                                </button>
-                                            </form>
+                                                <form asp-controller="Reservations"
+                                                      asp-action="Cancel"
+                                                      asp-route-id="@reservation.Id"
+                                                      method="post">
+                                                    <button type="submit" class="reservation-btn cancel-btn">
+                                                        Cancel
+                                                    </button>
+                                                </form>
+                                            }
+
+                                            <a asp-controller="Payments"
+                                               asp-action="Index"
+                                               asp-route-reservationId="@reservation.Id"
+                                               class="reservation-btn">
+                                                Payments
+                                            </a>
 
                                         </div>
                                     }

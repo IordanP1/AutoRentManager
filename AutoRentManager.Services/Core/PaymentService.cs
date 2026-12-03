@@ -1,10 +1,11 @@
 ﻿using AutoRentManager.Data.Data;
 using AutoRentManager.Data.Models;
 using AutoRentManager.Data.Enums;
+using AutoRentManager.Services.Interfaces;
 
 namespace AutoRentManager.Services.Core
 {
-    public class PaymentService
+    public class PaymentService : IPaymentService
     {
         private readonly ApplicationDbContext dbContext;
         public PaymentService(ApplicationDbContext dbContext)
@@ -12,31 +13,37 @@ namespace AutoRentManager.Services.Core
             this.dbContext = dbContext;
         }
 
-        public bool CreatePayment(int reservationId, decimal amount, string method)
+        public bool CreatePayment(int reservationId, string paymentMethod,string userEmail)
         {
-            var reservation = dbContext.Reservations.Find(reservationId);
+            var reservation = dbContext.Reservations
+                .FirstOrDefault(r => r.Id == reservationId &&
+                r.Customer.Email == userEmail);
 
-            if (reservation==null ||string.IsNullOrWhiteSpace(method)||amount <= 0)
+            if (reservation == null || string.IsNullOrWhiteSpace(paymentMethod))
             {
                 return false;
             }
-            var payment  = new Payment
+
+            var payment = new Payment
             {
                 ReservationId = reservationId,
-                Amount = amount,
-                PaymentMethod = method,
+                Amount = reservation.TotalPrice,
+                PaymentMethod = paymentMethod,
                 PaymentDate = DateTime.UtcNow,
-                Status = PaymentStatus.Completed
+                Status = paymentMethod == "Card"
+                    ? PaymentStatus.Completed
+                    : PaymentStatus.Pending
             };
+
             dbContext.Payments.Add(payment);
             dbContext.SaveChanges();
-            return true;
 
+            return true;
         }
-        public List<Payment> GetPaymentsByReservationId(int reservationId)
+        public List<Payment> GetPaymentsByReservationId(int reservationId,string userEmail)
         {
             return dbContext.Payments
-                .Where(p=>p.ReservationId == reservationId)
+                .Where(p=>p.ReservationId == reservationId && p.Reservation.Customer.Email == userEmail)
                 .ToList();
         }
     }

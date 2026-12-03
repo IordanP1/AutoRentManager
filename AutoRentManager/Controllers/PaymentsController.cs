@@ -1,32 +1,47 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using AutoRentManager.Services.Interfaces;
+using System.Security.Claims;
 
 
 namespace AutoRentManager.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize]
     public class PaymentsController:Controller
     {
-        private readonly IPaymentService paymentSrvice;
+        private readonly IPaymentService paymentSevice;
         public PaymentsController(IPaymentService paymentService)
         {
-            paymentSrvice = paymentService;
+            paymentSevice = paymentService;
         }
         public IActionResult Index(int reservationId)
         {
-            var payments = paymentSrvice.GetPaymentsByReservationId(reservationId);
+            var email = User.FindFirstValue(ClaimTypes.Email);
+
+            if (string.IsNullOrEmpty(email))
+            {
+                return Forbid();
+            }
+
+            var payments = paymentSevice.GetPaymentsByReservationId(reservationId, email);
             ViewBag.ReservationId = reservationId;
             return View(payments);
         }
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create(int reservationId, string paymentMethod, decimal amount)
+        public IActionResult Create(int reservationId, string paymentMethod)
         {
-            var result = paymentSrvice.CreatePayment(
+            var email = User.FindFirstValue(ClaimTypes.Email);
+
+            if (string.IsNullOrEmpty(email))
+            {
+                return Forbid();
+            }
+
+            var result = paymentSevice.CreatePayment(
                 reservationId,
-                amount,
-                paymentMethod);
+                paymentMethod,
+                email);
             if (!result)
             {
                 TempData["Error"] = "Payment could not be created.";

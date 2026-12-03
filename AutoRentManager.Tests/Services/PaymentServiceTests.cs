@@ -20,9 +20,17 @@ namespace AutoRentManager.Tests.Services
         {
             using var context = CreateContext();
 
+            var customer = new Customer
+            {
+                FirstName = "Ivan",
+                LastName = "Ivanov",
+                Email = "test@example.com",
+                PhoneNumber = "0888123456"
+            };
             var reservation = new Reservation
             {
-                CarId = 1,
+                Customer = customer,
+                CarId = customer.Id,
                 CustomerId = 1,
                 StartDate = DateTime.Today,
                 EndDate = DateTime.Today.AddDays(5),
@@ -35,7 +43,7 @@ namespace AutoRentManager.Tests.Services
 
             var service = new PaymentService(context);
 
-            var restult = service.CreatePayment(reservation.Id, 500, "Credit Card");
+            var restult = service.CreatePayment(reservation.Id, "Card", customer.Email);
             Assert.True(restult);
             Assert.Single(context.Payments);
         }
@@ -45,7 +53,7 @@ namespace AutoRentManager.Tests.Services
             using var context = CreateContext();
             var service = new PaymentService(context);
 
-            var result = service.CreatePayment(999, 500, "Credit Card");
+            var result = service.CreatePayment(999, "Credit Card", "test@example.com");
             Assert.False(result);
             Assert.Empty(context.Payments);
         }
@@ -54,10 +62,19 @@ namespace AutoRentManager.Tests.Services
         public void CreatePayment_ShouldReturnFalseWhenPaymentMethodIsEmpty()
         {
             using var context = CreateContext();
+            var customer = new Customer
+            {
+                FirstName = "Ivan",
+                LastName = "Ivanov",
+                Email = "test@example.com",
+                PhoneNumber = "0888123456"
+            };
             var reservation = new Reservation
             {
+
                 CarId = 1,
                 CustomerId = 1,
+                Customer = customer,
                 StartDate = DateTime.Today,
                 EndDate = DateTime.Today.AddDays(5),
                 TotalPrice = 500,
@@ -68,20 +85,28 @@ namespace AutoRentManager.Tests.Services
             context.SaveChanges();
 
             var service = new PaymentService(context);
-            var result = service.CreatePayment(reservation.Id, 500, "");
+            var result = service.CreatePayment(reservation.Id, "",customer.Email);
 
             Assert.False(result);
             Assert.Empty(context.Payments);
         }
 
         [Fact]
-        public void CreatePayment_ShouldReturnFalseWhenAmountIsInvalid()
+        public void CreatePayment_ShouldSetPendingStatusForCashPayment()
         {
             using var context = CreateContext();
+            var customer = new Customer
+            {
+                FirstName = "Ivan",
+                LastName = "Ivanov",
+                Email = "test@example.com",
+                PhoneNumber = "0888123456"
+            };
             var reservation = new Reservation
             {
                 CarId = 1,
                 CustomerId = 1,
+                Customer = customer,
                 StartDate = DateTime.Today,
                 EndDate = DateTime.Today.AddDays(5),
                 TotalPrice = 500,
@@ -92,35 +117,52 @@ namespace AutoRentManager.Tests.Services
 
             var service = new PaymentService(context);
 
-            var result = service.CreatePayment(reservation.Id, -100, "Credit Card");
-            Assert.False(result);
-            Assert.Empty(context.Payments);
+            var result = service.CreatePayment(reservation.Id, "Cash", customer.Email);
+
+            Assert.True(result);
+            Assert.Single(context.Payments);
+            Assert.Equal(PaymentStatus.Pending, context.Payments.First().Status);
+            Assert.Equal("Cash", context.Payments.First().PaymentMethod);
+            Assert.Equal(500, context.Payments.First().Amount);
         }
         [Fact]
         public void GetPaymentsByReservationId_ShouldReturnPaymentsForGivenReservation()
         {
             using var context = CreateContext();
 
-            context.Payments.AddRange(
-                new Payment
-                {
-                    ReservationId = 1,
-                    Amount = 500,
-                    PaymentMethod = "Credit Card",
-                    Status = PaymentStatus.Completed,
-                },
-                new Payment
-                {
-                    ReservationId = 2,
-                    Amount = 300,
-                    PaymentMethod = "PayPal",
-                    Status = PaymentStatus.Completed,
-                }
-            );
+            var customer = new Customer
+            {
+                FirstName = "Ivan",
+                LastName = "Ivanov",
+                Email = "test@example.com",
+                PhoneNumber = "0888123456"
+            };
+
+            var reservation = new Reservation
+            {
+                CarId = 1,
+                CustomerId = 1,
+                Customer = customer,
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(5),
+                TotalPrice = 500,
+                Status = Data.Enums.ReservationStatus.ReservationStatuses.Pending
+            };
+            context.Reservations.Add(reservation);
+            context.SaveChanges();
+
+            context.Payments.Add(new Payment
+            {
+                ReservationId = reservation.Id,
+                Reservation = reservation,
+                Amount = 500,
+                PaymentMethod = "Card",
+                Status = PaymentStatus.Completed
+            });
             context.SaveChanges();
 
             var service = new PaymentService(context);
-            var result = service.GetPaymentsByReservationId(1);
+            var result = service.GetPaymentsByReservationId(1, customer.Email);
 
             Assert.Single(result);
             Assert.Equal(500, result[0].Amount);

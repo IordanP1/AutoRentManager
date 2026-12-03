@@ -7,7 +7,7 @@ namespace AutoRentManager.Services.Interfaces
     {
         Car? GetCarById(int id);
 
-        (bool Success, string? ErrorMessage) CreateReservation(
+        (bool Success, string? ErrorMessage,int ReservationId) CreateReservation(
             int carId,
             string firstName,
             string lastName,

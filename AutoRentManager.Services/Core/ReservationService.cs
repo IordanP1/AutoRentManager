@@ -38,24 +38,24 @@ namespace AutoRentManager.Services.Core
             return true;
         }
 
-        public (bool Success, string? ErrorMessage) CreateReservation(int carId, string firstName, string lastName, string email, string phoneNumber, DateTime startDate, DateTime endDate)
+        public (bool Success, string? ErrorMessage, int ReservationId) CreateReservation(int carId, string firstName, string lastName, string email, string phoneNumber, DateTime startDate, DateTime endDate)
         {
             var car = dbContext.Cars.Find(carId);
             if (car == null)
             {
-                return (false, "Car not found!");
+                return (false, "Car not found!",0);
             }
             if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(lastName) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(phoneNumber))
             {
-                return (false, "All fields are required!");
+                return (false, "All fields are required!",0);
             }
             if (phoneNumber.Length != 10 || !phoneNumber.All(char.IsDigit))
             {
-                return (false, "Phone number must contain exactly 10 digits!");
+                return (false, "Phone number must contain exactly 10 digits!",0);
             }
             if (endDate.Date <= startDate.Date)
             {
-                return (false, "End date must be after the start date!");
+                return (false, "End date must be after the start date!",0);
             }
             var conflictingReservation = dbContext.Reservations
                 .FirstOrDefault(r => r.CarId == carId &&
@@ -64,7 +64,7 @@ namespace AutoRentManager.Services.Core
                 endDate.Date > r.StartDate.Date);
             if (conflictingReservation != null)
             {
-                return (false, "The selected dates conflict with an existing reservation.");
+                return (false, "The selected dates conflict with an existing reservation.",0);
             }
 
             var customer = dbContext.Customers
@@ -97,7 +97,7 @@ namespace AutoRentManager.Services.Core
                 dbContext.Reservations.Add(reservation);
                 dbContext.SaveChanges();
 
-                return (true, null);
+                return (true, null, reservation.Id);
             }
         
 

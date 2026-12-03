@@ -4,8 +4,8 @@ namespace AutoRentManager.Services.Interfaces
 {
     public interface IPaymentService
     {
-        bool CreatePayment(int reservationId, decimal amount, string method);
+        bool CreatePayment(int reservationId, string paymentMethod,string userEmail);
 
-        List<Payment> GetPaymentsByReservationId(int reservationId);
+        List<Payment> GetPaymentsByReservationId(int reservationId,string userEmail);
     }
 }
