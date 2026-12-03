@@ -95,5 +95,34 @@ namespace AutoRentManager.Tests.Services
             Assert.False(result);
             Assert.Empty(context.Payments);
         }
+        [Fact]
+        public void GetPaymentsByReservationId_ShouldReturnPaymentsForGivenReservation()
+        {
+            using var context = CreateContext();
+
+            context.Payments.AddRange(
+                new Payment
+                {
+                    ReservationId = 1,
+                    Amount = 500,
+                    PaymentMethod = "Credit Card",
+                    Status = "Completed",
+                },
+                new Payment
+                {
+                    ReservationId = 2,
+                    Amount = 300,
+                    PaymentMethod = "PayPal",
+                    Status = "Completed",
+                }
+            );
+            context.SaveChanges();
+
+            var service = new PaymentService(context);
+            var result = service.GetPaymentsByReservationId(1);
+
+            Assert.Single(result);
+            Assert.Equal(500, result[0].Amount);
+        }
     }
 }
