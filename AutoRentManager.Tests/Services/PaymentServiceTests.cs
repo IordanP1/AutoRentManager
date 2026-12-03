@@ -48,5 +48,29 @@ namespace AutoRentManager.Tests.Services
             Assert.False(result);
             Assert.Empty(context.Payments);
         }
+
+        [Fact]
+        public void CreatePayment_ShouldReturnFalseWhenPaymentMethodIsEmpty()
+        {
+            using var context = CreateContext();
+            var reservation = new Reservation
+            {
+                CarId = 1,
+                CustomerId = 1,
+                StartDate = DateTime.Today,
+                EndDate = DateTime.Today.AddDays(5),
+                TotalPrice = 500,
+                Status = Data.Enums.ReservationStatus.ReservationStatuses.Pending
+            };
+
+            context.Reservations.Add(reservation);
+            context.SaveChanges();
+
+            var service = new PaymentService(context);
+            var result = service.CreatePayment(reservation.Id, 500, "");
+
+            Assert.False(result);
+            Assert.Empty(context.Payments);
+        }
     }
 }
