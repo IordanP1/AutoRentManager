@@ -38,5 +38,15 @@ namespace AutoRentManager.Tests.Services
             Assert.True(restult);
             Assert.Single(context.Payments);
         }
+        [Fact]
+        public void CreatePayment_ShouldReturnFalseWhenReservationDoesNotExist()
+        {
+            using var context = CreateContext();
+            var service = new PaymentService(context);
+
+            var result = service.CreatePayment(999, 500, "Credit Card");
+            Assert.False(result);
+            Assert.Empty(context.Payments);
+        }
     }
 }
