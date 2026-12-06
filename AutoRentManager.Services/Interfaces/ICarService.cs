@@ -13,5 +13,6 @@ namespace AutoRentManager.Services.Interfaces
         void Update(Car car);
 
         bool Delete(int id);
+        List<Car> SearchAndFilter(string? searchTerm, string? category, int page, int pageSize, out int totalCars);
     }
 }

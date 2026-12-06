@@ -39,7 +39,27 @@ namespace AutoRentManager.Services.Core
         {
             return dbContext.Cars.FirstOrDefault(c => c.Id == id);
         }
-        
+
+        public List<Car> SearchAndFilter(string? searchTerm, string? category, int page, int pageSize, out int totalCars)
+        {
+            var cars = dbContext.Cars.AsQueryable();
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                cars = cars.Where(c=>
+                c.Brand.Contains(searchTerm) || c.Model.Contains(searchTerm));
+            }
+            if (!string.IsNullOrWhiteSpace(category))
+            {
+                cars = cars.Where(c => c.Category.ToString() == category);
+            }
+            totalCars = cars.Count();
+
+            return cars
+                .OrderBy(c=>c.Brand)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .ToList();
+        }
 
         public void Update(Car car)
         {
