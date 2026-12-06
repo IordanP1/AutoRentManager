@@ -23,7 +23,7 @@
 
    
     <form asp-action="Index" method="get" class="row g-3 mb-4">
-        <div class="col-md-5">
+        <div class="col-md-4">
             <input type="text"
                    name="searchTerm"
                    value="@ViewBag.SearchTerm"
@@ -31,7 +31,7 @@
                    placeholder="Search by brand or model..." />
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-3">
             <select name="category" class="form-select">
                 <option value="">All Categories</option>
                 <option value="Economy" selected="@(ViewBag.Category?.ToString() == "Economy")">Economy</option>
@@ -41,8 +41,18 @@
                 <option value="Van" selected="@(ViewBag.Category?.ToString() == "Van")">Van</option>
             </select>
         </div>
-
         <div class="col-md-3">
+            <select name="sortOrder" class="form-select">
+                <option value="">Sort By</option>
+                <option value="price_asc" selected="@(ViewBag.SortOrder == "price_asc")">Price: Low to High</option>
+                <option value="price_desc" selected="@(ViewBag.SortOrder == "price_desc")">Price: High to Low</option>
+                <option value="year_desc" selected="@(ViewBag.SortOrder == "year_desc")">Newest First</option>
+                <option value="brand" selected="@(ViewBag.SortOrder == "brand")">Brand: A-Z</option>
+            </select>
+        </div>
+
+
+        <div class="col-md-2">
             <button type="submit" class="btn btn-primary w-100">
                 Search
             </button>

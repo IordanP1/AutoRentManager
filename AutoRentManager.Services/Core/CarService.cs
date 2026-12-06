@@ -1,6 +1,7 @@
 ﻿using AutoRentManager.Data.Data;
 using AutoRentManager.Data.Models;
 using AutoRentManager.Services.Interfaces;
+using Microsoft.Data.SqlClient;
 
 namespace AutoRentManager.Services.Core
 {
@@ -40,7 +41,7 @@ namespace AutoRentManager.Services.Core
             return dbContext.Cars.FirstOrDefault(c => c.Id == id);
         }
 
-        public List<Car> SearchAndFilter(string? searchTerm, string? category, int page, int pageSize, out int totalCars)
+        public List<Car> SearchAndFilter(string? searchTerm, string? category, string? sortOrder, int page, int pageSize, out int totalCars)
         {
             var cars = dbContext.Cars.AsQueryable();
             if (!string.IsNullOrWhiteSpace(searchTerm))
@@ -53,9 +54,17 @@ namespace AutoRentManager.Services.Core
                 cars = cars.Where(c => c.Category.ToString() == category);
             }
             totalCars = cars.Count();
+            
+            cars = sortOrder switch
+            {
+                "price_asc" => cars.OrderBy(c => c.PricePerDay),
+                "price_desc" => cars.OrderByDescending(c => c.PricePerDay),
+                "year_asc" => cars.OrderByDescending(c => c.Year),
+                "brand" => cars.OrderBy(c => c.Brand),
+                _ => cars.OrderBy(c => c.Brand)
+            };
 
             return cars
-                .OrderBy(c=>c.Brand)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();

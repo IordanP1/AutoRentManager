@@ -15,7 +15,7 @@ namespace AutoRentManager.Controllers
             this.carService = carService;
             this.reviewService = reviewService;
         }
-        public IActionResult Index(string? searchTerm, string? category, int page = 1)
+        public IActionResult Index(string? searchTerm, string? category, string? sortOrder, int page = 1)
         {
             int pageSize = 6;
 
@@ -24,12 +24,13 @@ namespace AutoRentManager.Controllers
                 page = 1;
             }
 
-            var cars = carService.SearchAndFilter(searchTerm, category, page, pageSize, out int totalCars);
+            var cars = carService.SearchAndFilter(searchTerm, category, sortOrder, page, pageSize, out int totalCars);
 
             ViewBag.CurrentPage = page;
-            ViewBag.TotalCars = (int)Math.Ceiling((double)totalCars / pageSize);
+            ViewBag.TotalPages = (int)Math.Ceiling((double)totalCars / pageSize);
             ViewBag.SearchTerm = searchTerm;
             ViewBag.Category = category;
+            ViewBag.SortOrder = sortOrder;
 
             return View(cars);
         }
