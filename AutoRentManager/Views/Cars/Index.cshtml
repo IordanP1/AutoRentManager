@@ -21,16 +21,34 @@
         }
     </div>
 
-    <div class="cars-section-heading">
-        <div>
-            <h2>Our Fleet</h2>
-            <p>Choose from our available vehicles.</p>
+   
+    <form asp-action="Index" method="get" class="row g-3 mb-4">
+        <div class="col-md-5">
+            <input type="text"
+                   name="searchTerm"
+                   value="@ViewBag.SearchTerm"
+                   class="form-control"
+                   placeholder="Search by brand or model..." />
         </div>
 
-        <span class="cars-count">
-            @cars.Count @(cars.Count == 1 ? "vehicle" : "vehicles")
-        </span>
-    </div>
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                <option value="Economy" selected="@(ViewBag.Category?.ToString() == "Economy")">Economy</option>
+                <option value="Luxury" selected="@(ViewBag.Category?.ToString() == "Luxury")">Luxury</option>
+                <option value="SUV" selected="@(ViewBag.Category?.ToString() == "SUV")">SUV</option>
+                <option value="Sport" selected="@(ViewBag.Category?.ToString() == "Sport")">Sport</option>
+                <option value="Van" selected="@(ViewBag.Category?.ToString() == "Van")">Van</option>
+            </select>
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100">
+                Search
+            </button>
+        </div>
+    </form>
+
 
     @if (!cars.Any())
     {
@@ -100,10 +118,59 @@
                                     Delete
                                 </a>
                             }
+
                         </div>
                     </div>
                 </article>
             }
         </div>
+
+        @if (ViewBag.TotalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+
+                    @if (ViewBag.CurrentPage > 1)
+                    {
+                        <li class="page-item">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@(ViewBag.CurrentPage - 1)"
+                               asp-route-searchTerm="@ViewBag.SearchTerm"
+                               asp-route-category="@ViewBag.Category">
+                                Previous
+                            </a>
+                        </li>
+                    }
+
+                    @for (int i = 1; i <= ViewBag.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == ViewBag.CurrentPage ? "active" : "")">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@i"
+                               asp-route-searchTerm="@ViewBag.SearchTerm"
+                               asp-route-category="@ViewBag.Category">
+                                @i
+                            </a>
+                        </li>
+                    }
+
+                    @if (ViewBag.CurrentPage < ViewBag.TotalPages)
+                    {
+                        <li class="page-item">
+                            <a class="page-link"
+                               asp-action="Index"
+                               asp-route-page="@(ViewBag.CurrentPage + 1)"
+                               asp-route-searchTerm="@ViewBag.SearchTerm"
+                               asp-route-category="@ViewBag.Category">
+                                Next
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </nav>
+        }
     }
 </div>
