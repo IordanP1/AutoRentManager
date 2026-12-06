@@ -15,9 +15,22 @@ namespace AutoRentManager.Controllers
             this.carService = carService;
             this.reviewService = reviewService;
         }
-        public IActionResult Index()
+        public IActionResult Index(string? searchTerm, string? category, int page = 1)
         {
-            var cars  = carService.GetAll();
+            int pageSize = 6;
+
+            if (page<1)
+            {
+                page = 1;
+            }
+
+            var cars = carService.SearchAndFilter(searchTerm, category, page, pageSize, out int totalCars);
+
+            ViewBag.CurrentPage = page;
+            ViewBag.TotalCars = (int)Math.Ceiling((double)totalCars / pageSize);
+            ViewBag.SearchTerm = searchTerm;
+            ViewBag.Category = category;
+
             return View(cars);
         }
         [HttpGet]
