@@ -147,7 +147,8 @@
                                asp-action="Index"
                                asp-route-page="@(ViewBag.CurrentPage - 1)"
                                asp-route-searchTerm="@ViewBag.SearchTerm"
-                               asp-route-category="@ViewBag.Category">
+                               asp-route-category="@ViewBag.Category"
+                               asp-route-sortOrder="@ViewBag.SortOrder">
                                 Previous
                             </a>
                         </li>
@@ -160,7 +161,8 @@
                                asp-action="Index"
                                asp-route-page="@i"
                                asp-route-searchTerm="@ViewBag.SearchTerm"
-                               asp-route-category="@ViewBag.Category">
+                               asp-route-category="@ViewBag.Category"
+                               asp-route-sortOrder="@ViewBag.SortOrder">
                                 @i
                             </a>
                         </li>
@@ -173,7 +175,8 @@
                                asp-action="Index"
                                asp-route-page="@(ViewBag.CurrentPage + 1)"
                                asp-route-searchTerm="@ViewBag.SearchTerm"
-                               asp-route-category="@ViewBag.Category">
+                               asp-route-category="@ViewBag.Category"
+                               asp-route-sortOrder="@ViewBag.SortOrder">
                                 Next
                             </a>
                         </li>
