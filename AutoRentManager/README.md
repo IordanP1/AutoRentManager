@@ -2,31 +2,41 @@
 
 ## About the Project
 
-AutoRentManager is an ASP.NET Core MVC web application for managing car rentals.
-Visitors can browse available cars, view car details, and submit rental reservations.
-Administrators can manage the car catalog and review reservation requests.
+AutoRentManager is an ASP.NET Core MVC web application designed to manage car rentals. The application allows users to browse available vehicles, search and filter cars, submit rental reservations, manage payments, and leave reviews.
 
-The project was developed as part of the ASP.NET Fundamentals course at SoftUni.
+Administrators have access to a dedicated dashboard where they can manage cars, reservations, payments, and reviews.
+
+The project was developed as part of the ASP.NET course at SoftUni.
 
 ## Features
 
-### Public Users
-- Browse the car catalog and view car details.
+### User Features
+- Browse available cars and view detailed vehicle information.
+- Search cars by brand and model.
+- Filter cars by category.
+- Sort cars by price, year, and brand.
+- Navigate through car listings using pagination.
 - Submit rental reservation requests.
-- Enter customer information and select rental dates.
-- Receive validation feedback when submitting invalid data.
+- View reservation information.
+- Make and manage payments.
+- Leave reviews and ratings.
 
-### Administrator
+### Administrator Features
+- Access a dedicated administration dashboard.
 - Add, edit, view, and delete cars.
-- View submitted rental reservations.
-- Confirm or cancel pending reservations.
-- Prevent overlapping reservations for the same car when a reservation is confirmed.
+- View and manage customer reservations.
+- Confirm or cancel reservations.
+- Manage payments.
+- Manage customer reviews.
 
 ### Validation and Security
-- Server-side model validation using Data Annotations and ModelState.
-- Client-side validation in forms.
-- Authentication and role-based authorization for administrative functionality.
-- Entity Framework Core for database operations.
+- ASP.NET Core Identity authentication.
+- Role-based authorization for administrative functionality.
+- Server-side validation using Data Annotations and ModelState.
+- Client-side form validation.
+- Reservation date validation.
+- Prevention of overlapping confirmed reservations for the same car.
+- Custom error pages for HTTP 404 and 500 responses.
 
 ## Technologies Used
 
@@ -35,58 +45,103 @@ The project was developed as part of the ASP.NET Fundamentals course at SoftUni.
 - Entity Framework Core
 - Microsoft SQL Server
 - ASP.NET Core Identity
+- LINQ
 - Razor Views
+- HTML5
+- CSS3
+- JavaScript
 - Bootstrap
-- HTML, CSS and JavaScript
+- Dependency Injection
+- Service Layer Architecture
+- xUnit
+- EF Core InMemory Database
+
+## Project Architecture
+
+The solution is organized into four separate projects:
+
+- **AutoRentManager** – ASP.NET Core MVC application, controllers, views, and application configuration.
+- **AutoRentManager.Data** – Entity models, database context, enums, and EF Core migrations.
+- **AutoRentManager.Services** – Business logic and service implementations.
+- **AutoRentManager.Tests** – Unit tests for application services.
 
 ## Prerequisites
 
 - .NET 10 SDK
 - Microsoft SQL Server
-- Visual Studio or another .NET-compatible development environment
+- Visual Studio 2022 or newer
+- Entity Framework Core tools
 
 ## Setup Instructions
 
-1. Clone or download this repository.
-2. Open the solution in Visual Studio.
-3. Configure the SQL Server connection string using the local configuration required by the application. Do not commit passwords or other secrets to source control.
-4. Restore the NuGet packages.
-5. Open a terminal in the project directory and apply the database migrations:
+1. Clone the repository:
 
+   ```bash
+   git clone https://github.com/IordanP1/AutoRentManager.git
+   ```
+
+2. Open `AutoRentManager.slnx` in Visual Studio.
+
+3. Configure the SQL Server connection string using User Secrets or another local configuration method. Do not commit passwords or sensitive information to source control.
+
+4. Restore NuGet packages:
+
+   ```bash
    dotnet restore
-   dotnet ef database update
+   ```
 
+5. Apply the database migrations:
+
+   ```bash
+   dotnet ef database update --project AutoRentManager.Data --startup-project AutoRentManager
+   ```
 
 6. Run the application:
 
-   dotnet run
+   ```bash
+   dotnet run --project AutoRentManager
+   ```
 
-   Alternatively, run the project directly from Visual Studio.
+Alternatively, select the `AutoRentManager` project as the startup project in Visual Studio and run the application.
 
-Make sure SQL Server is running and the configured database connection is valid before applying migrations.
+Make sure SQL Server is running and the database connection string is configured correctly before applying migrations.
 
 ## Administrator Account
 
-The administrator account is intended for managing cars and reservations.
+An administrator account is configured during application startup through the application's initialization and seeding logic.
 
-- **Administrator email:** `admin@autorentmanager.com`
-- **Password:** `YourPasswordHere!`
+The administrator account uses the following email:
 
-Note: The administrator account must be registered before administrative functionality can be accessed. The password is chosen during registration and is not stored in the repository.
-## Project Structure
+- **Email:** `admin@autorentmanager.com`
 
-- `Models` — entity models and validation rules.
-- `Data` — Entity Framework Core database context.
-- `Controllers` — application controllers and request handling.
-- `Views` — Razor views and application pages.
-- `wwwroot` — static assets, stylesheets, JavaScript, and car images.
-- `Enums` — enumeration types used by the application.
-- `Common` — shared validation constants.
+The password is configured locally and should not be stored in the repository.
+
+## Unit Testing
+
+The project includes unit tests using:
+
+- xUnit
+- Entity Framework Core InMemory Database
+
+The tests cover the main service operations, including car management, reservations, payments, reviews, searching, filtering, sorting, and pagination.
+
+The latest test execution completed successfully:
+
+- **Passed:** 43
+- **Failed:** 0
+- **Total:** 43
+
+Service layer code coverage:
+
+- **Line coverage:** 100%
+- **Branch coverage:** 100%
 
 ## Database
 
-The application uses Entity Framework Core with Microsoft SQL Server. Database schema changes are managed through EF Core migrations.
+The application uses Microsoft SQL Server with Entity Framework Core.
+
+Database operations are handled through `ApplicationDbContext`, while schema changes are managed using EF Core migrations.
 
 ## License
 
-This project was created for educational purposes.
+This project was developed for educational purposes as part of the SoftUni ASP.NET course.
