@@ -599,5 +599,22 @@ namespace AutoRentManager.Tests
             Assert.Equal(3, totalCars);
 
         }
+        [Fact]
+        public void SearchAndFilter_ShouldReturnEmptyList_WhenNoCarsExist()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            var carSetvice = new CarService(dbContext);
+
+            var result = carSetvice.SearchAndFilter(
+                null,null,null,1,10,out int totalCars);
+
+            Assert.Empty(result);
+            Assert.Equal(0, totalCars);
+        }
     }
 }
