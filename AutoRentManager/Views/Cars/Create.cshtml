@@ -136,22 +136,15 @@
 
                             <div class="col-12">
                                 <label asp-for="ImageUrl" class="form-label fw-semibold">
-                                    Car Image
+                                    Car Image URL
                                 </label>
 
-                                <select asp-for="ImageUrl" class="form-select">
-                                    <option value="">Select a car image</option>
-                                    <option value="/images/cars/bmw340i.jpg">BMW 340i</option>
-                                    <option value="/images/cars/bmw760l.jpg">BMW 760l</option>
-                                    <option value="/images/cars/bmwM5Comp.jpg">BMW M5competition</option>
-                                    <option value="/images/cars/bmwX5m.jpg">BMW X5m</option>
-                                    <option value="/images/cars/bmwM4.jpg">BMW M4</option>
+                                <input asp-for="ImageUrl"
+                                       class="form-control"
+                                       placeholder="https://example.com/car-image.jpg" />
 
-                                    <option value="/images/cars/van.jpg">Van</option>
-
-                                </select>
-
-                                <span asp-validation-for="ImageUrl" class="text-danger small"></span>
+                                <span asp-validation-for="ImageUrl"
+                                      class="text-danger small"></span>
                             </div>
 
                         </div>

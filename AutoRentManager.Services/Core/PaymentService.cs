@@ -43,7 +43,10 @@ namespace AutoRentManager.Services.Core
         public List<Payment> GetPaymentsByReservationId(int reservationId,string userEmail)
         {
             return dbContext.Payments
-                .Where(p=>p.ReservationId == reservationId && p.Reservation.Customer.Email == userEmail)
+                .Where(p=>p.ReservationId == reservationId
+                && p.Reservation !=null
+                && p.Reservation.Customer !=null
+                && p.Reservation.Customer.Email == userEmail)
                 .ToList();
         }
     }

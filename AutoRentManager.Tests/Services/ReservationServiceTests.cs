@@ -292,7 +292,7 @@ namespace AutoRentManager.Tests.Services
             Assert.Equal(1, dbContext.Customers.Count());
             Assert.Equal(1, dbContext.Reservations.Count());
 
-            var reservation = dbContext.Reservations.FirstOrDefault();
+            var reservation = dbContext.Reservations.First();
 
             Assert.Equal(customer.Id, reservation.CustomerId);
         }
@@ -332,7 +332,7 @@ namespace AutoRentManager.Tests.Services
             var result = reservationService.Confirm(reservation.Id);
             Assert.True(result);
             Assert.Equal(AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Confirmed,
-                dbContext.Reservations.Find(reservation.Id).Status);
+                dbContext.Reservations.Find(reservation.Id)!.Status);
         }
 
         [Fact]
@@ -387,7 +387,7 @@ namespace AutoRentManager.Tests.Services
 
             Assert.True(result);
             Assert.Equal(AutoRentManager.Data.Enums.ReservationStatus.ReservationStatuses.Cancelled,
-                dbContext.Reservations.Find(reservation.Id).Status);
+                dbContext.Reservations.Find(reservation.Id)!.Status);
         }
 
         [Fact]

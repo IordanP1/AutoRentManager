@@ -84,7 +84,7 @@ namespace AutoRentManager.Data.Data.Migrations
                             ImageUrl = "/images/cars/bmw760l.jpg",
                             Model = "760L",
                             PricePerDay = 299.00m,
-                            RegistrationNumber = "CB0000AA",
+                            RegistrationNumber = "CB0001AA",
                             TransmissionType = 1,
                             Year = 2024
                         },
@@ -98,7 +98,7 @@ namespace AutoRentManager.Data.Data.Migrations
                             ImageUrl = "/images/cars/bmw340i.jpg",
                             Model = "340i",
                             PricePerDay = 190.00m,
-                            RegistrationNumber = "CB0000AA",
+                            RegistrationNumber = "CB0002AA",
                             TransmissionType = 1,
                             Year = 2025
                         },
@@ -154,9 +154,107 @@ namespace AutoRentManager.Data.Data.Migrations
                             ImageUrl = "/images/cars/bmwM4.jpg",
                             Model = "M4",
                             PricePerDay = 359.00m,
-                            RegistrationNumber = "CB0000AA",
+                            RegistrationNumber = "CB0450AA",
                             TransmissionType = 1,
                             Year = 2025
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Brand = "Mercedes-Benz",
+                            Category = 1,
+                            Description = "Comfortable luxury sedan with excellent performance.",
+                            FuelType = 1,
+                            ImageUrl = "/images/cars/merce350.jpg",
+                            Model = "E350",
+                            PricePerDay = 145.00m,
+                            RegistrationNumber = "CB3500AA",
+                            TransmissionType = 1,
+                            Year = 2021
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Brand = "Audi",
+                            Category = 1,
+                            Description = "Elegant business sedan with premium comfort.",
+                            FuelType = 1,
+                            ImageUrl = "/images/cars/AudiA6.jpg",
+                            Model = "A6",
+                            PricePerDay = 155.00m,
+                            RegistrationNumber = "CB6000AA",
+                            TransmissionType = 1,
+                            Year = 2022
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Brand = "Toyota",
+                            Category = 0,
+                            Description = "Reliable and economical car for everyday driving.",
+                            FuelType = 0,
+                            ImageUrl = "/images/cars/Toyota.jpg",
+                            Model = "Corolla",
+                            PricePerDay = 85.00m,
+                            RegistrationNumber = "CB2100AA",
+                            TransmissionType = 1,
+                            Year = 2021
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Brand = "Volkswagen",
+                            Category = 1,
+                            Description = "Spacious sedan suitable for long journeys.",
+                            FuelType = 1,
+                            ImageUrl = "/images/cars/Passat.jpg",
+                            Model = "Passat",
+                            PricePerDay = 120.00m,
+                            RegistrationNumber = "CB2200AA",
+                            TransmissionType = 1,
+                            Year = 2022
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Brand = "Audi",
+                            Category = 2,
+                            Description = "Premium SUV offering comfort and practicality.",
+                            FuelType = 1,
+                            ImageUrl = "/images/cars/Q6.jpg",
+                            Model = "Q5",
+                            PricePerDay = 165.00m,
+                            RegistrationNumber = "CB5200AA",
+                            TransmissionType = 1,
+                            Year = 2022
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Brand = "Skoda",
+                            Category = 0,
+                            Description = "Practical and economical family car.",
+                            FuelType = 1,
+                            ImageUrl = "/images/cars/Skoda.jpg",
+                            Model = "Octavia",
+                            PricePerDay = 95.00m,
+                            RegistrationNumber = "CB1300AA",
+                            TransmissionType = 0,
+                            Year = 2021
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Brand = "Porsche",
+                            Category = 2,
+                            Description = "Premium SUV combining sporty performance and everyday comfort.",
+                            FuelType = 0,
+                            ImageUrl = "/images/cars/porsce.jpg",
+                            Model = "Macan",
+                            PricePerDay = 220.00m,
+                            RegistrationNumber = "CB2200BB",
+                            TransmissionType = 1,
+                            Year = 2022
                         });
                 });
 
