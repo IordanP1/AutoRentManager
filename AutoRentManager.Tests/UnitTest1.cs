@@ -616,5 +616,33 @@ namespace AutoRentManager.Tests
             Assert.Empty(result);
             Assert.Equal(0, totalCars);
         }
+        [Fact]
+        public void SearchAndFilter_ShouldReturnEmptyList_WhenSearchDoesNotMatch()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            dbContext.Cars.AddRange(
+               new Car
+               {
+                   Brand = "BMW",
+                   Model = "X5",
+                   Year = 2020,
+                   RegistrationNumber = "CA1234AB",
+                   PricePerDay = 150,
+                   ImageUrl = "https://example.com/bmw.jpg"
+               });
+
+            dbContext.SaveChanges();
+            var carService = new CarService(dbContext);
+            var result = carService.SearchAndFilter(
+                "Mercedes",null,null,1,10,out int totalCars);
+
+            Assert.Empty(result);
+            Assert.Equal(0, totalCars);
+        }
     }
 }
