@@ -680,6 +680,44 @@ namespace AutoRentManager.Tests
             Assert.Equal(2, result.Count);
             Assert.Equal(2, totalCars);
         }
+        [Fact]
+        public void SearchAndFilter_ShouldUseDefaultSorting_WhenSortOrderIsInvalid()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+            using var dbContext = new ApplicationDbContext(options);
+            dbContext.Cars.AddRange(
+               new Car
+               {
+                   Brand = "BMW",
+                   Model = "X5",
+                   Year = 2020,
+                   Category = CarCategoryType.CarCategoryTypes.SUV,
+                   RegistrationNumber = "CA1234AB",
+                   PricePerDay = 150,
+                   ImageUrl = "https://example.com/bmw.jpg"
+               },
+                new Car
+                {
+                    Brand = "Audi",
+                    Model = "A4",
+                    Year = 2021,
+                    Category = CarCategoryType.CarCategoryTypes.Economy,
+                    RegistrationNumber = "CA5678CD",
+                    PricePerDay = 120,
+                    ImageUrl = "https://example.com/audi.jpg"
+                }
+               );
+            dbContext.SaveChanges();
+            var carService = new CarService(dbContext);
+            var result = carService.SearchAndFilter(
+                null, null, "InvalidSortOrder", 1, 10, out int totalCars);
+
+            Assert.Equal("Audi", result[0].Brand);
+            Assert.Equal("BMW", result[1].Brand);
+            Assert.Equal(2, totalCars);
+        }
 
     }
 }
