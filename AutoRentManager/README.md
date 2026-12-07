@@ -58,12 +58,32 @@ The project was developed as part of the ASP.NET course at SoftUni.
 
 ## Project Architecture
 
+The application follows the Model-View-Controller (MVC) pattern and uses a separate Service Layer to keep business logic independent from controllers.
+
+Services are registered and injected through ASP.NET Core Dependency Injection. This separation improves code organization, maintainability, and testability.
+
+Razor Views are organized into reusable layouts, partial views, and sections.
+
 The solution is organized into four separate projects:
 
 - **AutoRentManager** – ASP.NET Core MVC application, controllers, views, and application configuration.
 - **AutoRentManager.Data** – Entity models, database context, enums, and EF Core migrations.
 - **AutoRentManager.Services** – Business logic and service implementations.
 - **AutoRentManager.Tests** – Unit tests for application services.
+
+## Database Models
+
+The application uses the following main entity models:
+
+- **Car** – stores vehicle information, specifications, category, and rental price.
+- **Customer** – stores customer information and contact details.
+- **Reservation** – manages rental requests, dates, status, and total price.
+- **Payment** – stores payment information associated with reservations.
+- **Review** – stores customer ratings and feedback about vehicles.
+
+Initial application data is configured using Entity Framework Core data seeding (`HasData`). Seed data includes sample cars with corresponding image paths. Database migrations apply the initial data when the database is created.
+
+Entity relationships are configured using Entity Framework Core.
 
 ## Prerequisites
 
@@ -108,7 +128,7 @@ Make sure SQL Server is running and the database connection string is configured
 
 ## Administrator Account
 
-An administrator account is configured during application startup through the application's initialization and seeding logic.
+The application creates the `Admin` role during startup and assigns it to the configured administrator account if the account already exists.
 
 The administrator account uses the following email:
 
