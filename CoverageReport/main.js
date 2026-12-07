@@ -290,24 +290,25 @@ var assemblies = [
   {
     "name": "AutoRentManager.Data",
     "classes": [
-      { "name": "AutoRentManager.Data.Data.ApplicationDbContext", "rp": "AutoRentManager.Data_ApplicationDbContext.html", "cl": 101, "ucl": 0, "cal": 101, "tl": 116, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AutoRentManager.Data.Data.ApplicationDbContext", "rp": "AutoRentManager.Data_ApplicationDbContext.html", "cl": 97, "ucl": 0, "cal": 97, "tl": 116, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Data.Migrations.AddCarCustomerReservationModels", "rp": "AutoRentManager.Data_AddCarCustomerReservationModels.html", "cl": 0, "ucl": 477, "cal": 477, "tl": 542, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Data.Migrations.AddPayments", "rp": "AutoRentManager.Data_AddPayments.html", "cl": 0, "ucl": 597, "cal": 597, "tl": 661, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Data.Migrations.AddReviews", "rp": "AutoRentManager.Data_AddReviews.html", "cl": 0, "ucl": 554, "cal": 554, "tl": 616, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "AutoRentManager.Data.Data.Migrations.ApplicationDbContextModelSnapshot", "rp": "AutoRentManager.Data_ApplicationDbContextModelSnapshot.html", "cl": 0, "ucl": 579, "cal": 579, "tl": 608, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AutoRentManager.Data.Data.Migrations.ApplicationDbContextModelSnapshot", "rp": "AutoRentManager.Data_ApplicationDbContextModelSnapshot.html", "cl": 0, "ucl": 564, "cal": 564, "tl": 607, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Data.Migrations.CreateIdentitySchema", "rp": "AutoRentManager.Data_CreateIdentitySchema.html", "cl": 0, "ucl": 433, "cal": 433, "tl": 497, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Data.Migrations.SeedInitialCars", "rp": "AutoRentManager.Data_SeedInitialCars.html", "cl": 0, "ucl": 536, "cal": 536, "tl": 601, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AutoRentManager.Data.Data.Migrations.UpdatePaymentStatus", "rp": "AutoRentManager.Data_UpdatePaymentStatus.html", "cl": 0, "ucl": 586, "cal": 586, "tl": 648, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Models.Car", "rp": "AutoRentManager.Data_Car.html", "cl": 12, "ucl": 1, "cal": 13, "tl": 57, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Models.Customer", "rp": "AutoRentManager.Data_Customer.html", "cl": 6, "ucl": 1, "cal": 7, "tl": 35, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "AutoRentManager.Data.Models.Payment", "rp": "AutoRentManager.Data_Payment.html", "cl": 5, "ucl": 2, "cal": 7, "tl": 27, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AutoRentManager.Data.Models.Payment", "rp": "AutoRentManager.Data_Payment.html", "cl": 6, "ucl": 1, "cal": 7, "tl": 28, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Models.Reservation", "rp": "AutoRentManager.Data_Reservation.html", "cl": 11, "ucl": 0, "cal": 11, "tl": 36, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Data.Models.Review", "rp": "AutoRentManager.Data_Review.html", "cl": 5, "ucl": 2, "cal": 7, "tl": 24, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
     "name": "AutoRentManager.Services",
     "classes": [
-      { "name": "AutoRentManager.Services.Core.CarService", "rp": "AutoRentManager.Services_CarService.html", "cl": 27, "ucl": 0, "cal": 27, "tl": 50, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "AutoRentManager.Services.Core.PaymentService", "rp": "AutoRentManager.Services_PaymentService.html", "cl": 26, "ucl": 0, "cal": 26, "tl": 42, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AutoRentManager.Services.Core.CarService", "rp": "AutoRentManager.Services_CarService.html", "cl": 27, "ucl": 25, "cal": 52, "tl": 79, "cb": 2, "tb": 12, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "AutoRentManager.Services.Core.PaymentService", "rp": "AutoRentManager.Services_PaymentService.html", "cl": 30, "ucl": 0, "cal": 30, "tl": 50, "cb": 6, "tb": 6, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Services.Core.ReservationService", "rp": "AutoRentManager.Services_ReservationService.html", "cl": 80, "ucl": 0, "cal": 80, "tl": 118, "cb": 24, "tb": 24, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "AutoRentManager.Services.Core.ReviewService", "rp": "AutoRentManager.Services_ReviewService.html", "cl": 14, "ucl": 0, "cal": 14, "tl": 27, "cb": 2, "tb": 2, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
@@ -323,6 +324,12 @@ var riskHotspotMetrics = [
 ];
 
 var riskHotspots = [
+  {
+    "assembly": "AutoRentManager.Services", "class": "AutoRentManager.Services.Core.CarService", "reportPath": "AutoRentManager.Services_CarService.html", "methodName": "SearchAndFilter(System.String,System.String,System.String,System.Int32,System.Int32,System.Int32\u0026)", "methodShortName": "SearchAndFilter(...)", "fileIndex": 0, "line": 45,
+    "metrics": [
+      { "value": 110, "exceeded": true },
+      { "value": 10, "exceeded": false },
+    ]},
   {
     "assembly": "AutoRentManager.Services", "class": "AutoRentManager.Services.Core.ReservationService", "reportPath": "AutoRentManager.Services_ReservationService.html", "methodName": "CreateReservation(System.Int32,System.String,System.String,System.String,System.String,System.DateTime,System.DateTime)", "methodShortName": "CreateReservation(...)", "fileIndex": 0, "line": 42,
     "metrics": [
