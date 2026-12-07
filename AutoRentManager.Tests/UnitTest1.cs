@@ -249,5 +249,46 @@ namespace AutoRentManager.Tests
             Assert.Equal(1, totalCars);
             Assert.Equal("BMW", result[0].Brand);
         }
+        [Fact]
+        public void SearchAndFilter_ShouldSearchByModel()
+        {
+            var options = new DbContextOptionsBuilder<ApplicationDbContext>()
+            .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+             .Options;
+
+            using var dbContext = new ApplicationDbContext(options);
+
+            dbContext.Cars.AddRange(
+               new Car
+               {
+                   Brand = "BMW",
+                   Model = "330d",
+                   Year = 2020,
+                   RegistrationNumber = "CA1234AB",
+                   PricePerDay = 100,
+                   ImageUrl = "https://example.com/bmw.jpg"
+
+               },
+                new Car
+                {
+                    Brand = "Audi",
+                    Model = "A4",
+                    Year = 2021,
+                    RegistrationNumber = "CA5678CD",
+                    PricePerDay = 120,
+                    ImageUrl = "https://example.com/audi.jpg"
+                }
+               );
+            dbContext.SaveChanges();
+
+            var carService = new CarService(dbContext);
+
+            var result = carService.SearchAndFilter(
+                "330d", null, null, 1, 10, out int totalCars);
+
+            Assert.Single(result);
+            Assert.Equal(1, totalCars);
+            Assert.Equal("330d", result[0].Model);
+        }
     }
 }
